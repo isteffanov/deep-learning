@@ -19,7 +19,7 @@ def trace(value: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
     return nodes, edges
 
 def draw_dot(value: Value) -> Digraph:
-    dot = Digraph(graph_attr={"rankdir": "LR"})
+    dot = Digraph(graph_attr={"rankdir": "LR"}, format='png')
 
     nodes, edges = trace(value)
 
