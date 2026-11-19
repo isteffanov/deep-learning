@@ -5,6 +5,9 @@ class Value:
     label: str
     grad: float
 
+    _prev = None
+    _op = None
+
     def __init__(self, data: float, label: str = "") -> None:
         self.data = data
         self.label = label
@@ -13,8 +16,42 @@ class Value:
     def __repr__(self) -> str:
         return f"Value(data={self.data})"
 
-    def __add__(self, other: Value) -> Value:
-        return Value(self.data + other.data)
+    def __add__(self, other: Value | float | int) -> Value:
+        if isinstance(other, float) or isinstance(other, int):
+            other = Value(other)
 
-    def __mul__(self, other):
-        return Value(self.data * other.data)
+        return Value._add(self, other)
+
+    def __radd__(self, other: Value | float | int) -> Value:
+        if isinstance(other, float) or isinstance(other, int):
+            other = Value(other)
+
+        return Value._add(self, other)
+
+    def __mul__(self, other: Value | float | int) -> Value:
+        if isinstance(other, float) or isinstance(other, int):
+            other = Value(other)
+
+        return Value._mul(self, other)
+
+    def __rmul__(self, other: Value | float | int) -> Value:
+        if isinstance(other, float) or isinstance(other, int):
+            other = Value(other)
+
+        return Value._mul(self, other)
+
+    @staticmethod
+    def _add(this: Value, that: Value) -> Value:
+        value = Value(this.data + that.data)
+        value._prev = {this, that}
+        value._op = "+"
+
+        return value
+
+    @staticmethod
+    def _mul(this: Value, that: Value) -> Value:
+        value = Value(this.data * that.data)
+        value._prev = {this, that}
+        value._op = "*"
+
+        return value
