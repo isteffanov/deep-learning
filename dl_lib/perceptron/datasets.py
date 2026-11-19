@@ -33,3 +33,6 @@ def xor_dataset() -> list[tuple[list[float], float]]:
         ([1.0, 0.0], 1.0),
         ([1.0, 1.0], 0.0),
     ]
+
+def square_dataset(from_int, to_int_incl) -> list[tuple[list[float], float]]:
+    return list(map(lambda x: (x, x **2), range(from_int, to_int_incl + 1)))
