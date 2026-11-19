@@ -4,6 +4,10 @@ import numpy as np
 def sigmoid(array: np.ndarray) -> np.ndarray:
 	return np.reciprocal(1 + np.exp(-array))
 
+def sigmoid_derivative(array: np.ndarray) -> np.ndarray:
+	s = sigmoid(array)
+	return s * (1 - s)
+
 def relu(array: np.ndarray) -> np.ndarray:
 	return np.maximum(0, array)
 
