@@ -25,3 +25,11 @@ def nand_dataset() -> list[tuple[list[float], float]]:
         ([1.0, 0.0], 1.0),
         ([1.0, 1.0], 0.0),
     ]
+
+def xor_dataset() -> list[tuple[list[float], float]]:
+    return [
+        ([0.0, 0.0], 1.0),
+        ([0.0, 1.0], 0.0),
+        ([1.0, 0.0], 0.0),
+        ([1.0, 1.0], 1.0),
+    ]
