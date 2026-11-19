@@ -1,3 +1,5 @@
+from graphviz import Digraph
+
 from dl_lib.engine.value import Value
 
 # value -> nodes, edges
@@ -8,9 +10,38 @@ def trace(value: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
     if value._prev is None:
         return {value}, set()
 
-    left, right = value._prev
+    nodes, edges = {value}, set()
+    for child in value._prev:
+        child_nodes, child_edges = trace(child)
+        nodes |= child_nodes
+        edges |= child_edges | {(child, value)}
 
-    left_nodes, left_edges = trace(left)
-    right_nodes, right_edges = trace(right)
+    return nodes, edges
 
-    return left_nodes | right_nodes | { value }, left_edges | right_edges | {(left, value), (right, value)}
+def draw_dot(value: Value) -> Digraph:
+    dot = Digraph(graph_attr={"rankdir": "LR"})
+
+    nodes, edges = trace(value)
+
+    to_str = {
+        node: "{{ {} | data: {:.4f} | grad: {:.4f} }}".format(node.label, node.data, node.grad)
+        for node in nodes
+    }
+
+    # value nodes
+    for node in nodes:
+        dot.node(str(id(node)), label=to_str[node], shape="record")
+
+    # op nodes and edge from op to node
+    node_to_ops = { str(id(node)): node._op for node in nodes if node._op is not None }
+    for node, op in node_to_ops.items():
+        dot.node(node + str(id(op)), label=op)
+        dot.edge(node + str(id(op)), node)
+
+    # from left to op
+    for left, right in edges:
+        op = right._op
+        if op is not None:
+            dot.edge(str(id(left)), str(id(right)) + str(id(op)))
+
+    return dot
