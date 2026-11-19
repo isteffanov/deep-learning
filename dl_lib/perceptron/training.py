@@ -27,7 +27,8 @@ def train(
         bias_grad = numerical_gradient(loss_bias, np.array([model.bias]))
 
         model.weights = gradient_descent_step(model.weights, weight_grad, learning_rate)
-        model.bias = gradient_descent_step(model.bias, bias_grad, learning_rate)
+        if model.use_bias:
+            model.bias = gradient_descent_step(model.bias, bias_grad, learning_rate)[0]
 
         if log_every == 1 or (epoch % log_every) == 0 or epoch == num_epochs:
             result.append((epoch, dataset_loss(features, targets, model.weights, model.bias, model.activation, loss)))

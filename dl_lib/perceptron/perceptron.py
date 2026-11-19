@@ -20,6 +20,6 @@ class Perceptron:
 
         self.activation = (lambda x: x) if (activation is None) else activation
 
-    def forward(self, vector: np.ndarray) -> np.ndarray:
+    def forward(self, vector: np.ndarray) -> float:
         return self.activation(np.dot(self.weights, vector) + self.bias)
 
