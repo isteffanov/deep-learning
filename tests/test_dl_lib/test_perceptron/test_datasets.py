@@ -49,3 +49,19 @@ def test_or_dataset_when_called_then_returns_the_or_truth_table():
         np.array([x for x, _ in actual]),
         np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
     )
+
+# NAND dataset
+
+def test_nand_dataset_when_called_then_returns_the_nand_truth_table():
+    # Arrange
+    expected_targets = [1.0, 1.0, 1.0, 0.0]
+
+    # Act
+    actual = datasets.nand_dataset()
+
+    # Assert
+    assert [y for _, y in actual] == expected_targets
+    np.testing.assert_array_equal(
+        np.array([x for x, _ in actual]),
+        np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]),
+    )

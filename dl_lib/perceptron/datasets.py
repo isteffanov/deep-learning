@@ -17,3 +17,11 @@ def or_dataset() -> list[tuple[list[float], float]]:
         ([1.0, 0.0], 1.0),
         ([1.0, 1.0], 1.0),
     ]
+
+def nand_dataset() -> list[tuple[list[float], float]]:
+    return [
+        ([0.0, 0.0], 1.0),
+        ([0.0, 1.0], 1.0),
+        ([1.0, 0.0], 1.0),
+        ([1.0, 1.0], 0.0),
+    ]
