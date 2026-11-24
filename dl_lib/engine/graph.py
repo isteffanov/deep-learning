@@ -1,6 +1,9 @@
 from graphviz import Digraph
 
-from dl_lib.engine.value import Value
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # only for type hints
+    from dl_lib.engine.value import Value
 
 # value -> nodes, edges
 def trace(value: Value) -> tuple[set[Value], set[tuple[Value, Value]]]:
@@ -45,3 +48,16 @@ def draw_dot(value: Value) -> Digraph:
             dot.edge(str(id(left)), str(id(right)) + str(id(op)))
 
     return dot
+
+def top_sort(value: Value) -> list[Value]:
+    stack = []
+
+    for child in value._prev if value._prev is not None else []:
+        for grand_child in top_sort(child):
+            if grand_child not in stack:
+                stack.append(grand_child)
+
+    if value not in stack:
+        stack.append(value)
+
+    return stack

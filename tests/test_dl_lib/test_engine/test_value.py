@@ -184,3 +184,72 @@ def test_tanh_when_called_then_result_tracks_operand_and_op():
     # Assert
     assert out._prev == expected_prev
     assert out._op == expected_op
+
+# Backward
+
+def test_backward_when_called_on_sum_of_distinct_values_then_each_operand_gets_gradient_one():
+    # Arrange
+    a = Value(2.0)
+    b = Value(-3.0)
+    c = a + b
+    expected_a_grad = 1.0
+    expected_b_grad = 1.0
+
+    # Act
+    c.backward()
+
+    # Assert
+    assert a.grad == expected_a_grad
+    assert b.grad == expected_b_grad
+
+def test_backward_when_called_then_root_gradient_is_one():
+    # Arrange
+    a = Value(2.0)
+    b = Value(-3.0)
+    c = a + b
+    expected = 1.0
+
+    # Act
+    c.backward()
+
+    # Assert
+    assert c.grad == expected
+
+# def test_backward_when_called_on_product_of_distinct_values_then_each_operand_gets_the_others_data():
+#     # Arrange
+#     a = Value(2.0)
+#     b = Value(-3.0)
+#     c = a * b
+#     expected_a_grad = -3.0
+#     expected_b_grad = 2.0
+#
+#     # Act
+#     c.backward()
+#
+#     # Assert
+#     assert a.grad == expected_a_grad
+#     assert b.grad == expected_b_grad
+
+# def test_backward_when_called_on_tanh_then_operand_gets_the_local_tanh_derivative():
+#     # Arrange
+#     a = Value(0.0)
+#     t = a.tanh()
+#     expected = 1.0
+#
+#     # Act
+#     t.backward()
+#
+#     # Assert
+#     assert pytest.approx(a.grad) == expected
+
+def test_backward_when_value_is_reused_then_its_gradient_accumulates_across_every_use():
+    # Arrange
+    a = Value(3.0)
+    b = a + a
+    expected = 2.0
+
+    # Act
+    b.backward()
+
+    # Assert
+    assert a.grad == expected

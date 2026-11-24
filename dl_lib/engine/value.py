@@ -1,5 +1,5 @@
 import math
-
+from dl_lib.engine.graph import top_sort
 
 class Value:
     data: float
@@ -13,6 +13,7 @@ class Value:
         self.data = data
         self.label = label
         self.grad = 0.0
+        self._backward = lambda: None
 
     def tanh(self):
         res = Value(data=math.tanh(self.data), label=f"tanh({self.label})")
@@ -20,6 +21,12 @@ class Value:
         res._op = "tanh"
 
         return res
+
+    def backward(self):
+        self.grad = 1.0
+
+        for node in list(reversed(top_sort(self))):
+            node._backward()
 
     def __repr__(self) -> str:
         return f"Value(data={self.data})"
@@ -53,6 +60,12 @@ class Value:
         value = Value(this.data + that.data)
         value._prev = {this, that}
         value._op = "+"
+
+        def _backward():
+            this.grad += value.grad
+            that.grad += value.grad
+
+        value._backward = _backward
 
         return value
 

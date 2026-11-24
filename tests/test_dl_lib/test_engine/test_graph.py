@@ -1,5 +1,5 @@
 from dl_lib.engine.value import Value
-from dl_lib.engine.graph import trace, draw_dot
+from dl_lib.engine.graph import trace, draw_dot, top_sort
 
 def test_trace_when_called_on_leaf_then_returns_only_that_node_and_no_edges():
     # Arrange
@@ -83,3 +83,55 @@ def test_draw_dot_when_called_on_leaf_then_renders_only_one_record_node_and_no_o
     assert expected_a_record in source
     assert source.count("shape=record") == expected_node_count
     assert source.count("label=") == expected_node_count
+
+# Topo Sort
+
+def test_top_sort_when_called_on_leaf_then_returns_only_that_node():
+    # Arrange
+    a = Value(2.0)
+    expected = [a]
+
+    # Act
+    actual = top_sort(a)
+
+    # Assert
+    assert actual == expected
+
+def test_top_sort_when_called_on_expression_then_every_operand_precedes_its_result():
+    # Arrange
+    a = Value(2.0)
+    b = Value(-3.0)
+    c = Value(10.0)
+    e = a * b
+    d = e + c
+
+    # Act
+    order = top_sort(d)
+
+    # Assert
+    assert order.index(a) < order.index(e)
+    assert order.index(b) < order.index(e)
+    assert order.index(e) < order.index(d)
+    assert order.index(c) < order.index(d)
+    assert order[-1] == d
+
+def test_top_sort_when_a_value_feeds_two_parents_then_it_appears_only_once():
+    # Arrange
+    a = Value(2.0)
+    b = Value(-3.0)
+    c = a + b
+    d = a * b
+    e = c + d
+
+    # Act
+    order = top_sort(e)
+
+    # Assert
+    expected_count = 1
+    assert order.count(a) == expected_count
+    assert order.count(b) == expected_count
+    assert order.index(a) < order.index(c)
+    assert order.index(b) < order.index(c)
+    assert order.index(a) < order.index(d)
+    assert order.index(b) < order.index(d)
+    assert order[-1] == e
