@@ -1,3 +1,4 @@
+import pytest
 from dl_lib.engine.value import Value
 
 def test_init_when_constructed_with_data_then_stores_it():
@@ -157,3 +158,29 @@ def test_rmul_when_float_multiplied_by_value_then_data_is_product():
 
     # Assert
     assert actual == expected
+
+# Tanh
+
+def test_tanh_when_called_then_data_matches_hand_calculation():
+    # Arrange
+    value = Value(0.0)
+    expected = 0.0
+
+    # Act
+    actual = value.tanh().data
+
+    # Assert
+    assert pytest.approx(actual) == expected
+
+def test_tanh_when_called_then_result_tracks_operand_and_op():
+    # Arrange
+    value = Value(0.0)
+    expected_prev = {value}
+    expected_op = "tanh"
+
+    # Act
+    out = value.tanh()
+
+    # Assert
+    assert out._prev == expected_prev
+    assert out._op == expected_op

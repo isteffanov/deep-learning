@@ -1,3 +1,4 @@
+import math
 
 
 class Value:
@@ -12,6 +13,13 @@ class Value:
         self.data = data
         self.label = label
         self.grad = 0.0
+
+    def tanh(self):
+        res = Value(data=math.tanh(self.data), label=f"tanh({self.label})")
+        res._prev = {self}
+        res._op = "tanh"
+
+        return res
 
     def __repr__(self) -> str:
         return f"Value(data={self.data})"
