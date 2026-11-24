@@ -20,6 +20,11 @@ class Value:
         res._prev = {self}
         res._op = "tanh"
 
+        def _backward():
+            self.grad += 1 + res.data * res.data
+
+        res._backward = _backward
+
         return res
 
     def backward(self):
@@ -74,5 +79,11 @@ class Value:
         value = Value(this.data * that.data)
         value._prev = {this, that}
         value._op = "*"
+
+        def _backward():
+            this.grad += value.grad * that.data
+            that.grad += value.grad * this.data
+
+        value._backward = _backward
 
         return value
