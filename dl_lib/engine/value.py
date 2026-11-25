@@ -21,10 +21,20 @@ class Value:
         res._op = "tanh"
 
         def _backward():
-            self.grad += 1 + res.data * res.data
+            self.grad += (1 - res.data ** 2) * res.grad
 
         res._backward = _backward
+        return res
 
+    def exp(self):
+        res = Value(data=math.exp(self.data), label=f"exp({self.label})")
+        res._prev = {self}
+        res._op = "exp"
+
+        def _backward():
+            self.grad += res.data * res.grad
+
+        res._backward = _backward
         return res
 
     def backward(self):
@@ -60,9 +70,36 @@ class Value:
 
         return Value._mul(self, other)
 
+    def __pow__(self, exponent: float) -> Value:
+        res = Value(data=math.pow(self.data, exponent), label=f"{self.label} ^ {exponent})")
+        res._prev = {self}
+        res._op = "pow"
+
+        def _backward():
+            self.grad += exponent * self.data ** (exponent - 1) * res.grad
+
+        res._backward = _backward
+        return res
+
+    def __truediv__(self, other: Value | float | int) -> Value:
+        if isinstance(other, float) or isinstance(other, int):
+            other = Value(other)
+
+        res = Value(data=self.data / other.data, label=f"{self.label} / {other}")
+        res._prev = {self, other}
+        res._op = "/"
+
+        def _backward():
+            self.grad += (1 / other.data) * res.grad
+            other.grad += (-self.data / (other.data ** 2)) * res.grad
+
+        res._backward = _backward
+        return res
+
+
     @staticmethod
     def _add(this: Value, that: Value) -> Value:
-        value = Value(this.data + that.data)
+        value = Value(this.data + that.data, label=f"{this.label} + {that.label}")
         value._prev = {this, that}
         value._op = "+"
 
@@ -71,12 +108,11 @@ class Value:
             that.grad += value.grad
 
         value._backward = _backward
-
         return value
 
     @staticmethod
     def _mul(this: Value, that: Value) -> Value:
-        value = Value(this.data * that.data)
+        value = Value(this.data * that.data, label=f"{this.label} * {that.label}")
         value._prev = {this, that}
         value._op = "*"
 

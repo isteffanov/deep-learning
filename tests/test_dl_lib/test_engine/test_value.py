@@ -253,3 +253,78 @@ def test_backward_when_value_is_reused_then_its_gradient_accumulates_across_ever
 
     # Assert
     assert a.grad == expected
+
+# Pow
+
+def test_pow_when_raised_to_float_power_then_data_matches_hand_calculation():
+    # Arrange
+    a = Value(2.0)
+    expected = 8.0
+
+    # Act
+    actual = (a**3.0).data
+
+    # Assert
+    assert actual == expected
+
+def test_pow_when_backward_called_then_operand_gradient_matches_power_rule():
+    # Arrange
+    a = Value(2.0)
+    out = a**3.0
+    expected = 3.0 * 2.0**2.0
+
+    # Act
+    out.backward()
+
+    # Assert
+    assert a.grad == expected
+
+# True Div
+
+def test_true_div_when_value_divided_by_float_then_data_matches_hand_calculation():
+    # Arrange
+    a = Value(6.0)
+    expected = 3.0
+
+    # Act
+    actual = (a / 2.0).data
+
+    # Assert
+    assert actual == expected
+
+def test_true_div_when_value_divided_by_value_then_data_matches_hand_calculation():
+    # Arrange
+    a = Value(6.0)
+    b = Value(2.0)
+    expected = 3.0
+
+    # Act
+    actual = (a / b).data
+
+    # Assert
+    assert actual == expected
+
+# Exp
+
+def test_exp_when_called_then_data_matches_hand_calculation():
+    # Arrange
+    a = Value(0.0)
+    expected = 1.0
+
+    # Act
+    actual = a.exp().data
+
+    # Assert
+    assert actual == expected
+
+def test_exp_when_backward_called_then_operand_gradient_equals_its_own_result():
+    # Arrange
+    a = Value(2.0)
+    out = a.exp()
+    expected = out.data
+
+    # Act
+    out.backward()
+
+    # Assert
+    assert pytest.approx(a.grad) == expected
