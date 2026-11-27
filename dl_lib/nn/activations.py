@@ -11,3 +11,8 @@ class Tanh(Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         sigmoid = Sigmoid()
         return 2 * sigmoid(2 * x) - 1
+
+
+class ReLU(Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.relu(x)
