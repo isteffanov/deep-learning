@@ -15,14 +15,13 @@ class MLP:
             self.layers.append(Layer(inp, out, rng))
 
     def __call__(self, inputs: list[Value]) -> list[Value] | Value:
-        outputs = []
         for layer in self.layers:
-            outputs = layer(inputs)
+            inputs = layer(inputs)
 
-        if len(outputs) == 1:
-            return outputs[0]
+        if len(inputs) == 1:
+            return inputs[0]
         else:
-            return outputs
+            return inputs
 
     def parameters(self) -> list[Value]:
         return [p for layer in self.layers for p in layer.parameters()]
