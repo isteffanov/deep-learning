@@ -16,3 +16,13 @@ class Tanh(Module):
 class ReLU(Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return torch.relu(x)
+
+
+# https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.leaky_relu.html
+class LeakyReLU(Module):
+    def __init__(self, negative_slope: float = 1.e-2):
+        super().__init__()
+        self.negative_slope = negative_slope
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.maximum(x, torch.zeros_like(x)) + self.negative_slope * torch.minimum(x, torch.zeros_like(x))

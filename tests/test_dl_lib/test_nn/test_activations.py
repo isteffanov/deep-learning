@@ -1,6 +1,6 @@
 import torch
 
-from dl_lib.nn.activations import Sigmoid, Tanh, ReLU
+from dl_lib.nn.activations import Sigmoid, Tanh, ReLU, LeakyReLU
 
 
 def test_sigmoid_call_when_input_is_zero_then_returns_one_half():
@@ -75,3 +75,47 @@ def test_relu_when_input_is_all_non_negative_then_leaves_it_unchanged():
 
     # Assert
     assert torch.equal(actual, expected)
+
+def test_leaky_relu_when_negative_slope_not_given_then_defaults_to_one_hundredth():
+    # Arrange
+    expected = 1e-2
+
+    # Act
+    actual = LeakyReLU().negative_slope
+
+    # Assert
+    assert actual == expected
+
+def test_leaky_relu_when_negative_slope_given_then_stores_it():
+    # Arrange
+    expected = 0.3
+
+    # Act
+    actual = LeakyReLU(negative_slope=0.3).negative_slope
+
+    # Assert
+    assert actual == expected
+
+def test_leaky_relu_when_input_has_negative_values_then_scales_them_by_negative_slope():
+    # Arrange
+    leaky_relu = LeakyReLU(negative_slope=0.1)
+    x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0])
+    expected = torch.tensor([-0.2, -0.1, 0.0, 1.0, 2.0])
+
+    # Act
+    actual = leaky_relu(x)
+
+    # Assert
+    assert torch.allclose(actual, expected)
+
+def test_leaky_relu_when_negative_slope_not_given_then_scales_negatives_by_default_value():
+    # Arrange
+    leaky_relu = LeakyReLU()
+    x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0])
+    expected = torch.tensor([-0.02, -0.01, 0.0, 1.0, 2.0])
+
+    # Act
+    actual = leaky_relu(x)
+
+    # Assert
+    assert torch.allclose(actual, expected)
