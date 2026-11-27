@@ -19,4 +19,7 @@ class Module(ABC):
         self.training = False
         return self
 
+    def parameters(self):
+        return []
+
 

@@ -101,3 +101,25 @@ def test_training_when_one_module_is_set_to_eval_then_another_instance_still_def
     # Assert
     assert actual
 
+def test_parameters_when_called_then_returns_empty_list_by_default():
+    # Arrange
+    module = _DoubleModule()
+    expected = []
+
+    # Act
+    actual = module.parameters()
+
+    # Assert
+    assert actual == expected
+
+def test_parameters_when_called_on_a_different_subclass_then_still_returns_empty_list():
+    # Arrange
+    module = _NegateModule()
+    expected = []
+
+    # Act
+    actual = module.parameters()
+
+    # Assert
+    assert actual == expected
+

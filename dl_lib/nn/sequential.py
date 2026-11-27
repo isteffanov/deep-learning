@@ -38,3 +38,6 @@ class Sequential(Module):
             module.eval()
 
         return self
+
+    def parameters(self) -> list[torch.Tensor]:
+        return [p for module in self.modules for p in module.parameters()]

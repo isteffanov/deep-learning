@@ -183,3 +183,43 @@ def test_eval_when_nested_then_propagates_into_the_inner_sequential():
     # Assert
     assert not inner.training
     assert not inner.modules[0].training
+
+def test_parameters_when_called_then_collects_parameters_from_every_module_in_order():
+    # Arrange
+    first = torch.tensor([1.0])
+    second = torch.tensor([2.0])
+    sequential = Sequential(_ParamModule(first), ReLU(), _ParamModule(second))
+    expected = [first, second]
+
+    # Act
+    actual = sequential.parameters()
+
+    # Assert
+    assert actual == expected
+
+def test_parameters_when_no_module_owns_parameters_then_returns_empty_list():
+    # Arrange
+    sequential = Sequential(ReLU(), Tanh())
+    expected = []
+
+    # Act
+    actual = sequential.parameters()
+
+    # Assert
+    assert actual == expected
+
+def test_parameters_when_nested_sequential_modules_then_returns_flattened_list():
+    # Arrange
+    first = torch.tensor([1.0])
+    second = torch.tensor([2.0])
+    third = torch.tensor([3.0])
+
+    nested_seq = Sequential(_ParamModule(first), ReLU(), _ParamModule(second))
+    sequential = Sequential(Tanh(), nested_seq, ReLU(), _ParamModule(third))
+    expected = [first, second, third]
+
+    # Act
+    actual = sequential.parameters()
+
+    # Assert
+    assert actual == expected
