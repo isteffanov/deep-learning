@@ -1,7 +1,7 @@
 import random
 
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.layer import Layer
+from dl_lib.engine.layer import Layer
 
 def test_init_when_constructed_then_has_one_neuron_per_output():
     # Arrange

@@ -1,5 +1,5 @@
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.mlp import MLP
+from dl_lib.engine.mlp import MLP
 
 def test_init_when_constructed_then_has_one_layer_per_output_size():
     # Arrange

@@ -1,5 +1,5 @@
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.layer import Layer
+from dl_lib.engine.layer import Layer
 
 def main() -> int:
     layer = Layer(3, 4)

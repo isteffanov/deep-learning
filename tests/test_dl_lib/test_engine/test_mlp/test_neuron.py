@@ -2,7 +2,7 @@ import pytest
 import random
 
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.neuron import Neuron
+from dl_lib.engine.neuron import Neuron
 
 def test_init_when_constructed_then_has_one_weight_per_input():
     # Arrange

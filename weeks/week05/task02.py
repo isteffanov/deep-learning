@@ -1,5 +1,5 @@
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.neuron import Neuron
+from dl_lib.engine.neuron import Neuron
 
 def main() -> int:
 

@@ -1,7 +1,7 @@
 from random import Random
 
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.neuron import Neuron
+from dl_lib.engine.neuron import Neuron
 
 class Layer:
     def __init__(self, n_inputs: int, n_outputs: int, rng: Random = Random(42)):

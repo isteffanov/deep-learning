@@ -1,5 +1,5 @@
 
-from dl_lib.engine.mlp.mlp import MLP
+from dl_lib.engine.mlp import MLP
 
 def main() -> int:
 

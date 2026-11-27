@@ -2,7 +2,7 @@ from copy import deepcopy
 from random import Random
 
 from dl_lib.engine.value import Value
-from dl_lib.engine.mlp.layer import Layer
+from dl_lib.engine.layer import Layer
 
 class MLP:
     def __init__(self, n_inputs: int, n_outputs: list[int], rng: Random = Random(42)):
